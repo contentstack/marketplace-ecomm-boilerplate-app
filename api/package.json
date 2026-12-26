@@ -18,7 +18,8 @@
     "test:coverage": "jest --coverage",
     "prettify": "prettier --write .",
     "lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx . --ignore-pattern './node_modules/' --ignore-pattern './build/'  --ignore-pattern '.eslintrc.js'",
-    "precommit": "npm run prettify && npm run lint:fix"
+    "precommit": "npm run prettify && npm run lint:fix",
+    "test:security": "node --test tests/noSecretLogs.test.ts"
   },
   "author": "Contentstack",
   "license": "ISC",
@@ -41,5 +42,11 @@
     "prettier": "^2.7.1",
     "ts-jest": "^28.0.8",
     "ts-node": "^10.9.1"
+  },
+  "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "noSecretLogs"
+    ]
   }
 }
