@@ -85,6 +85,9 @@ module.exports = {
       "<rootDir>/jest.CSStub.js",
     "\\.(css|less|scss|svg)$": "<rootDir>/jest.CSStub.js",
     "^jose$": "<rootDir>/jest.jose.mock.js",
+    // Jest 26 and 27 do not resolve package "exports"; react-router-dom 7 imports "react-router/dom"
+    "^react-router/dom$":
+      "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
   },
 
   // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
