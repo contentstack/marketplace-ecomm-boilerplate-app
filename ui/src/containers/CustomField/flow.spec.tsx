@@ -140,6 +140,19 @@ describe("custom field: saved data shape", () => {
     expect(lastSaved().type).toBe(`${appName}_product`);
   });
 
+  // BUG: the save effect (CustomField/index.tsx:166) writes exactly the items that were returned, so a shorter
+  // answer removes the others from the entry (MKT-23231)
+  it.skip("keeps every saved item when fewer come back", async () => {
+    initSdk(config, { data: [{ id: 1 }, { id: 2 }] });
+    vendorReturns([items[1]]);
+    render(<ProductsField />);
+    expect(await screen.findByText("One")).toBeInTheDocument();
+    const written = setData.mock.calls.map(([v]) =>
+      v.data.map((i: any) => i.id)
+    );
+    expect(written.filter((ids) => !ids.includes(2))).toEqual([]);
+  });
+
   it("with custom JSON on, saves only the chosen keys of each item", async () => {
     initSdk(
       {
